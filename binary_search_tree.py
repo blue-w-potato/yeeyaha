@@ -7,16 +7,19 @@ class biniarySearchNode:
     def insert(self, newnode):
         if newnode.value == self.value:
             return self
+        
         if newnode.value > self.value:
             if self.right is None:
                 self.right = newnode
             else:
                 self.right.insert(newnode)
+            return self
         
         if self.left is None:
             self.left = newnode
         else:
             self.left.insert(newnode)
+        return self
     
     def pre_order(self) -> list:
         if self is None:
@@ -25,11 +28,9 @@ class biniarySearchNode:
         result = []
         result.append(self.value)
         
-        if self.left is None:result.append(None)
-        else:result += self.left.pre_order()
+        if not(self.left is None):result += self.left.pre_order()
         
-        if self.right is None:result.append(None)
-        else:result += self.right.pre_order()
+        if not(self.right is None):result += self.right.pre_order()
         
         return result
                 
