@@ -37,7 +37,7 @@ class biniarySearchNode:
                 
     
 
-a = [3,2,4,5,6,1,2]
+a = [1,2,3,4,5,6]
 a_nodes = [biniarySearchNode(value=i) for i in a]
 root = a_nodes.pop(0)
 for i in a_nodes:
